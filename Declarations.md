@@ -72,3 +72,22 @@ CSS Bundle:
         .RequiresCss("~/Css/test1.css", "~/Css/test2.css", "~/Css/test3.css");
 }
 ```
+
+# Custom ordering
+
+If you need to order your dependencies in a custom way, you can do this both by using an `Order` parameter on your assets, or via code with a callback method.
+
+You can supply an `Order` property to any `IWebFile`, the default is zero and it cannot be less than zero. If you assign an `Order` then it will be taken into account before the collection of files is processed.
+
+For a more dynamic approach when using bundles, you can assign a callback. So you bundle definition could look something like:
+
+```csharp
+bundles.Create("test-bundle-1",
+    new JavaScriptFile("~/Js/Folder*js"),
+    new JavaScriptFile("~/Js/Bundle1/a2.js"))
+    .OnOrdering(collection =>
+    {
+        //return some custom ordering
+        return collection.OrderBy(x => x.FilePath);
+    });
+```
