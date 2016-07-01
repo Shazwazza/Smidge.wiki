@@ -9,6 +9,12 @@ The easiest way to render bundles is simply by the bundle name:
     
 This uses Smidge's custom tag helpers to check if the source is a bundle reference and will output the correct bundle URL.
 
+You'll need to include the tag helpers with this syntax in your view or in _ViewImports.cshtml:
+
+```
+@addTagHelper *, Smidge
+```
+
 Alternatively, if you want to use Razor to output output the `<link>` and `<script>` html tags for you assets, you can use the following example syntax (rendering is done async):
 
 ```csharp
