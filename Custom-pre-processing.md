@@ -25,6 +25,40 @@ services.AddSingleton<PreProcessPipelineFactory, MyCustomPreProcessPipelineFacto
 
 and override the `GetDefault` method. You can see the default implementation here: https://github.com/Shazwazza/Smidge/blob/master/src/Smidge/FileProcessors/PreProcessPipelineFactory.cs
 
+Alternatively in Smidge 2.0 you can specify a callback in options to modify the default pipeline, for example:
+
+```csharp
+services.AddSmidge(_config)
+    .Configure<SmidgeOptions>(options =>
+    {
+        options.PipelineFactory.OnGetDefault = GetDefaultPipelineFactory;
+    });
+```
+
+The `GetDefaultPipeline` method could do something like:
+
+```csharp
+/// <summary>
+/// A callback used to modify the default pipeline to use Nuglify for JS processing
+/// </summary>
+/// <param name="fileType"></param>
+/// <param name="processors"></param>
+/// <returns></returns>
+private static PreProcessPipeline GetDefaultPipelineFactory(WebFileType fileType, IReadOnlyCollection<IPreProcessor> processors)
+{
+    switch (fileType)
+    {
+        case WebFileType.Js:
+            return new PreProcessPipeline(new IPreProcessor[]
+            {
+                processors.OfType<NuglifyJs>().Single()
+            });                
+    }
+    //returning null will fallback to the logic defined in the registered PreProcessPipelineFactory
+    return null;
+}
+```
+
 #### Individual file custom pipeline 
 
 If you want to customize the pipeline for any given file it's really easy. Each registered file is of type `Smidge.Models.IFile` which contains a property called `Pipeline` of type `Smidge.FileProcessors.PreProcessPipeline`. So if you wanted to customize the pipeline for a single JS file, you could do something like:
