@@ -2,12 +2,17 @@
 
 It's easy to customize how your files are processed. This can be done at a global/default level, at the bundle level or at an individual file level.
 
-Each processor is of type `Smidge.FileProcessors.IPreProcessor` which contains a single method: `Task<string> ProcessAsync(FileProcessContext fileProcessContext);`. The built-in processors are:
+Each processor is of type `Smidge.FileProcessors.IPreProcessor` which contains a single method: `Task ProcessAsync(FileProcessContext fileProcessContext, Func<string, Task> next);`. A pre-processor works like middleware and that it will need to call the next one in the chain, this allows a pre-processor to execute before and after other pre-processors if necessary.
+
+The built-in processors are:
 
 * `CssImportProcessor`
 * `CssUrlProcessor`
 * `CssMinifier`
-* `JsMin`
+* `JsMinifier` (JsMin)
+* `NuglifyCss`
+* `NuglifyJs`
+* `UglifyNodeMinifier`
 
 But you can create and add your own just by adding the instance to the IoC container, for example if you created a dotless processor::
 
