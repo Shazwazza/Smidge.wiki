@@ -8,16 +8,41 @@ Nuget:
 
 In Startup.ConfigureServices:
 
-    //This singleton needs to be registered
-    services.AddSingleton<ApplicationEnvironment>();
+```csharp
+//This singleton needs to be registered
+services.AddSingleton<ApplicationEnvironment>();
 
-    //You can pass in an IConfiguration instance here which contains the Smidge configuration
-    //values, alternatively you can use a separate smidge.json file (see below)
-    services.AddSmidge(/* optional IConfiguration parameter */);
-    
+//You can pass in an IConfiguration instance here which contains the Smidge configuration
+//values, alternatively you can use a separate smidge.json file (see below)
+services.AddSmidge(/* optional IConfiguration parameter */);
+```
+
+You can customize Smidge's global configuration here too, for example you can
+* change the default pipeline
+* register a callback to modify the default pipeline for a given file
+* set the default `BundleOptions` for Debug or Production environments
+
+Example:
+
+```csharp
+services.AddSmidge(_config)
+    .Configure<SmidgeOptions>(options =>
+    {
+        //specify callback for filtering the pipeline for a given web file:
+        options.PipelineFactory.OnGetDefault = GetDefaultPipelineFactory;
+        //change some of the bundle options for rendering in Debug mode:
+        options.DefaultBundleOptions.DebugOptions.SetCacheBusterType<AppDomainLifetimeCacheBuster>();
+        options.DefaultBundleOptions.DebugOptions.FileWatchOptions.Enabled = true;
+        //change some of the bundle options for rendering in Production mode:
+        options.DefaultBundleOptions.ProductionOptions.SetCacheBusterType<AppDomainLifetimeCacheBuster>();
+    });
+```
+
 In Startup.Configure
 
-    app.UseSmidge(/* delegate for creating bundles goes here */);
+```csharp
+app.UseSmidge(/* delegate for creating bundles goes here */);
+```
 
 The configuration format for Smidge is as follows. You can either include this structure in your own configuration file and pass in the `IConfiguration` reference to the `AddSmidge` method above or add a config file to your app root (not wwwroot) called **smidge.json**:
 
