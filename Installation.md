@@ -1,10 +1,10 @@
 ## Install
 
-_Currently supporting ASP.NET Core 1.0, built against **Microsoft.NETCore.App 1.0.0-rc2-3002702**_
+_Currently supporting .NET Core 1.0 (netstandard1.6) and .NET 4.5.2_
 
 Nuget:
 
-    Install-Package Smidge -Pre
+    Install-Package Smidge
 
 In Startup.ConfigureServices:
 
@@ -13,11 +13,11 @@ In Startup.ConfigureServices:
 
     //You can pass in an IConfiguration instance here which contains the Smidge configuration
     //values, alternatively you can use a separate smidge.json file (see below)
-    services.AddSmidge();
+    services.AddSmidge(/* optional IConfiguration parameter */);
     
 In Startup.Configure
 
-    app.UseSmidge();
+    app.UseSmidge(/* delegate for creating bundles goes here */);
 
 The configuration format for Smidge is as follows. You can either include this structure in your own configuration file and pass in the `IConfiguration` reference to the `AddSmidge` method above or add a config file to your app root (not wwwroot) called **smidge.json**:
 
