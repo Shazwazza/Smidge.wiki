@@ -3,8 +3,7 @@
 Define your bundles during startup:
 
 ```csharp
-services.AddSmidge()
-    .Configure<Bundles>(bundles =>
+services.UseSmidge(bundles =>
     {
         //Defining using JavaScriptFile's or CssFile's:
 
@@ -16,10 +15,25 @@ services.AddSmidge()
 
         bundles.Create("test-bundle-2", WebFileType.Js, 
             "~/Js/Bundle2", "~/Js/OtherFolder*js");
+
+        //Then there's all sorts of options for configuring bundles with regards to customizing their 
+        //individual pipelines, customizing how rendering is done based on Debug or Production environments, 
+        //if you want to enable file watchers, configure custom cache busters or the 
+        //cache control options, etc... There's even a fluent API to do this! Example: 
+
+        bundles.Create("test-bundle-3", WebFileType.Js, "~/Js/Bundle3")
+		    .WithEnvironmentOptions(BundleEnvironmentOptions.Create()
+				.ForDebug(builder => builder
+					.EnableCompositeProcessing()
+					.EnableFileWatcher()
+					.SetCacheBusterType<AppDomainLifetimeCacheBuster>()
+					.CacheControlOptions(enableEtag: false, cacheControlMaxAge: 0))
+              //You could also do .ForProduction here too!
+				.Build()
     });
 ```
 
-_There are quite a few overloads for creating bundles._
+_There are quite a few overloads and options for creating bundles._
 
 # View based declarations:
 
