@@ -1,6 +1,6 @@
 Welcome to the Smidge docs
 
-* [Installation](installation)
+* [Installation/Configuration](installation)
      * Info on installation/configuration
 * [Declarations](declarations)
      * How to declare bundles, individual dependencies, during startup or directly in your views
