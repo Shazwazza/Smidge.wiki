@@ -1,8 +1,8 @@
-##Upgrading
+## Upgrading
 
 _Docs about how to upgrade to the next major version_
 
-##2.0
+## 2.0
 
 To upgrade from 1.x to 2.0 the biggest change is where you declare your bundles. In 1.x you declared your bundles in the `services.AddSmidge` declaration, in 2.0 this has changed and is more inline with how ASP.Net MVC configures it's routes. Bundles aren't part of the services so it doesn't make much sense to have them declared when you are configuring your services, so instead this is now done in `app.UseSmidge`, the docs have been updated to show the syntax.
 
