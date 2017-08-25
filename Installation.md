@@ -9,8 +9,6 @@ Nuget:
 In Startup.ConfigureServices:
 
 ```csharp
-//This singleton needs to be registered
-services.AddSingleton<ApplicationEnvironment>();
 
 //You can pass in an IConfiguration instance here which contains the Smidge configuration
 //values, alternatively you can use a separate smidge.json file (see below)
