@@ -65,3 +65,24 @@ In `_ViewImports.cshtml` add an injected service and a reference to Smidge's tag
 
 _NOTE: There is a website example project in this source for a reference: https://github.com/Shazwazza/Smidge/tree/master/src/Smidge.Web_
 
+## Nuglify minification engine
+
+You can configure Smidge to use Nuglify as it's minification engine ([a custom pre-processing pipeline](https://github.com/Shazwazza/Smidge/wiki/Custom-pre-processing)) which will allow you to have source maps, however keep in mind there are [pros/cons of switching this on](https://github.com/Shazwazza/Smidge/wiki/Custom-pre-processing#minification-benchmarks)
+
+If you wish to use [Nuglify](https://github.com/xoofx/NUglify) for the minification engine, install via Nuget
+
+    Install-Package Smidge.Nuglify
+
+In Startup.ConfigureServices:
+
+```csharp
+services.AddSmidgeNuglify();
+```
+
+In Startup.Configure:
+
+```csharp
+app.UseSmidgeNuglify();
+```
+
+Then you can replace any pre-processor with the `NuglifyJs` or `NuglifyCss` processor, or you could replace the whole default pipeline. Examples of this can be found in the demo web project https://github.com/Shazwazza/Smidge/blob/master/src/Smidge.Web/Startup.cs#L69
