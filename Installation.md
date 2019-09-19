@@ -1,6 +1,6 @@
 ## Install
 
-_Currently supporting .NET Core 1.0 (netstandard1.6) and .NET 4.5.2_
+_Currently supporting netstandard2.0_
 
 Nuget:
 
@@ -85,4 +85,14 @@ In Startup.Configure:
 app.UseSmidgeNuglify();
 ```
 
-Then you can replace any pre-processor with the `NuglifyJs` or `NuglifyCss` processor, or you could replace the whole default pipeline. Examples of this can be found in the demo web project https://github.com/Shazwazza/Smidge/blob/master/src/Smidge.Web/Startup.cs#L69
+Then you can replace any pre-processor with the `NuglifyJs` or `NuglifyCss` processor, for example:
+
+```cs
+services.Configure<SmidgeOptions>(options =>
+    {
+        //Replace the default pipeline minifier with the nuglify one
+        options.PipelineFactory.OnCreateDefault = (type, pipeline) => pipeline.Replace<JsMinifier, NuglifyJs>(options.PipelineFactory);
+    });
+```
+
+Or you could replace the whole default pipeline to use this minifier or only use this minifier for certain bundles or files or even use callbacks to dynamically change the minifier. Examples of this can be found in the demo web project https://github.com/Shazwazza/Smidge/blob/master/src/Smidge.Web/Startup.cs#L69
