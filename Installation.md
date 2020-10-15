@@ -46,7 +46,7 @@ The configuration format for Smidge is as follows. You can either include this s
 
 ```json
 {
-    "dataFolder": "App_Data/Smidge",
+    "dataFolder": "Smidge",
     "version":  "1"
 }
 ```
