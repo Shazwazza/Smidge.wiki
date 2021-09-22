@@ -11,10 +11,10 @@ services.UseSmidge(bundles =>
             new JavaScriptFile("~/Js/Bundle1/a1.js"),
             new JavaScriptFile("~/Js/Bundle1/a2.js"));
 
-        //Or defining using file/folder paths:
+        //Or defining using file/folder paths (also supports file globbing patterns):
 
         bundles.Create("test-bundle-2", WebFileType.Js, 
-            "~/Js/Bundle2", "~/Js/OtherFolder*js");
+            "~/Js/Bundle2", "~/Js/OtherFolder/*.js");
 
         //Then there's all sorts of options for configuring bundles with regards to customizing their 
         //individual pipelines, customizing how rendering is done based on Debug or Production environments, 
@@ -47,10 +47,10 @@ Require multiple files
 @{ Smidge.RequiresJs("~/Js/test1.js", "~/Js/test2.js"); }
 ```
 
-Require a folder - optionally you can also include filters (i.e. this includes all .js files)
+Require a folder - optionally you can also include filters/file globbing patterns (i.e. this includes all .js files)
 
 ```csharp
-@{ Smidge.RequiresJs("~/Js/Stuff*js"); }
+@{ Smidge.RequiresJs("~/Js/Stuff/*.js"); }
 ```
 
 Chaining:
@@ -59,7 +59,7 @@ Chaining:
 @{ Smidge
     //external resources work too!
     .RequiresJs("//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.min.js")
-    .RequiresJs("~/Js/Folder*js")
+    .RequiresJs("~/Js/Folder/*.js")
     .RequiresCss("~/Css/test1.css", "~/Css/test2.css", "~/Css/test3.css", "~/Css/test4.css");  
 }
 ```
@@ -74,7 +74,7 @@ JS Bundle:
 @{ SmidgeHelper
         .CreateJsBundle("my-awesome-js-bundle")
         .RequiresJs("~/Js/test1.js", "~/Js/test2.js")
-        .RequiresJs("~/Js/Folder*js");
+        .RequiresJs("~/Js/Folder/*.js");
 }
 ```
     
@@ -97,7 +97,7 @@ For a more dynamic approach when using bundles, you can assign a callback. So yo
 
 ```csharp
 bundles.Create("test-bundle-1",
-    new JavaScriptFile("~/Js/Folder*js"),
+    new JavaScriptFile("~/Js/Folder/*.js"),
     new JavaScriptFile("~/Js/Bundle1/a2.js"))
     .OnOrdering(collection =>
     {
