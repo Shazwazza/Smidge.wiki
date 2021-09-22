@@ -2,9 +2,7 @@
 
 _Currently supporting `net5.0`/`.NETCoreApp 3.1`
 
-Nuget:
-
-    Install-Package Smidge
+    > dotnet add package Smidge
 
 In Startup.ConfigureServices:
 
@@ -69,9 +67,9 @@ _NOTE: There is a website example project in this source for a reference: https:
 
 You can configure Smidge to use Nuglify as it's minification engine ([a custom pre-processing pipeline](https://github.com/Shazwazza/Smidge/wiki/Custom-pre-processing)) which will allow you to have source maps, however keep in mind there are [pros/cons of switching this on](https://github.com/Shazwazza/Smidge/wiki/Custom-pre-processing#minification-benchmarks)
 
-If you wish to use [Nuglify](https://github.com/xoofx/NUglify) for the minification engine, install via Nuget
+If you wish to use [Nuglify](https://github.com/xoofx/NUglify) for the minification engine, install via
 
-    Install-Package Smidge.Nuglify
+    > dotnet add package Smidge.Nuglify
 
 In Startup.ConfigureServices:
 
@@ -96,3 +94,15 @@ services.Configure<SmidgeOptions>(options =>
 ```
 
 Or you could replace the whole default pipeline to use this minifier or only use this minifier for certain bundles or files or even use callbacks to dynamically change the minifier. Examples of this can be found in the demo web project https://github.com/Shazwazza/Smidge/blob/master/src/Smidge.Web/Startup.cs#L69
+
+## In-memory only bundles
+
+If you want to work with in-memory only bundles and not have any persisted minified files on disk you can use the [`Smidge.InMemory`](https://www.nuget.org/packages/Smidge.InMemory/) package:
+
+    > dotnet add package Smidge.InMemory
+
+In Startup.ConfigureServices:
+
+```cs
+services.AddSmidgeInMemory();
+```
