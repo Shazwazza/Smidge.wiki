@@ -1,6 +1,6 @@
 ## Install
 
-_Currently supporting netstandard2.0_
+_Currently supporting `net5.0`/`.NETCoreApp 3.1`
 
 Nuget:
 
